@@ -55,3 +55,7 @@
   border-radius: 999px;
   font-size: 1.1rem;
 }
+
+.GameOver--button {
+  margin-top: 32px;
+}

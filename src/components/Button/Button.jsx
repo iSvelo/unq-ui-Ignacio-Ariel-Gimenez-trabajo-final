@@ -1,0 +1,8 @@
+import '../Button/Button.css'
+
+const Button = ({children, type = 'submit', onClick, className = '', disabled}) => {
+    return (
+        <button type={type} onClick={onClick} className={`button ${className}`} disabled={disabled}>{children}</button>
+    )
+}
+export default Button;

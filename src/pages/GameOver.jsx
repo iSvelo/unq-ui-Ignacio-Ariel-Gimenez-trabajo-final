@@ -1,8 +1,9 @@
-import { useLocation, Navigate } from "react-router";
+import { useLocation, Navigate, useNavigate  } from "react-router";
 import "../styles/gameOver.css"
-
+import Button from "../components/button/button";
 const GameOver = () => {
     const { state } = useLocation();
+    const navigate = useNavigate();
 
     if (!state) return <Navigate to="/" />;
 
@@ -25,6 +26,9 @@ const GameOver = () => {
                     <li key={word} className="GameOver--word">{word}</li>
                 ))}
             </ul>
+            <div className="GameOver--actions">
+                <Button type="button" className="GameOver--button" onClick={() => navigate("/")}>Jugar de nuevo</Button>
+            </div>
         </div>
     )
 }

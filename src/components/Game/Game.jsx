@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ERRORS, isAlreadyUsed, respectsChain  } from "../../utils/gameRules"
 import { validateWord } from "../../services/wordService";
 import "./Game.css"
+import Button from "../button/button";
 
 const Game = ({ chain, setChain, validating, setValidating }) => {
     const [input, setInput] = useState("");
@@ -52,7 +53,7 @@ const Game = ({ chain, setChain, validating, setValidating }) => {
         <p className="game--chain">{chain.join(" → ")}</p>
         <form onSubmit={handleSubmit} >
             <input className="game--input" type="text" placeholder={placeholder} value={input} onChange={(e) => setInput(e.target.value)}/>
-            <button className="game--button" type="submit" >Enter</button>
+            <Button type="submit">Enter</Button>
         </form>
         {error && <p className="game--error">{error}</p>}
     </div>

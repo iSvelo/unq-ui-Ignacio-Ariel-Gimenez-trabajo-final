@@ -18,20 +18,7 @@
   border-bottom-color: #503179;
 }
 
-.game--button {
-  font-size: 1.2rem;
-  padding: 12px 20px;
-  background: transparent;
-  color: #f2f0e9;
-  border: 3px solid #f2f0e9;
-  border-radius: 16px;
-  cursor: pointer;
-}
 
-.game--button:hover {
-  background: #f2f0e9;
-  color: #1c1b17;
-}
 
 .game form {
   display: flex;
