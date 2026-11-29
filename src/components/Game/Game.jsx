@@ -3,12 +3,14 @@ import { ERRORS, isAlreadyUsed, respectsChain  } from "../../utils/gameRules"
 import { validateWord } from "../../services/wordService";
 import "./Game.css"
 
-const Game = ({ chain, setChain }) => {
+const Game = ({ chain, setChain, validating, setValidating }) => {
     const [input, setInput] = useState("");
     const [error, setError] = useState(null);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (validating) return;
+
         const word = input.trim().toLowerCase();
         if (!word) return;
 
@@ -22,16 +24,20 @@ const Game = ({ chain, setChain }) => {
             return;
         }
 
-        const exists = await validateWord(word);
+        setValidating(true);
+        try {
+            const exists = await validateWord(word);
+            if (!exists) {
+                setError(ERRORS.NOT_FOUND);
+                return;
+            }
 
-        if (!exists) {
-            setError(ERRORS.NOT_FOUND);
-            return;
+            setChain((prev) => [...prev, word]);
+            setInput("");
+            setError(null);
+        } finally {
+            setValidating(false);
         }
-
-        setChain([...chain, word]);
-        setInput("");
-        setError(null);
     };
 
     const lastWord = chain[chain.length - 1];
