@@ -13,6 +13,8 @@ npm install
 
 ## Como ejecutar Localmente
 
-1. Desde la carpeta del proyecto, levantar el servidor de desarrollo con <npm run dev> desde la terminal.
-
-2. Abrir en el navegador la dirección que muestra la terminal
+1. Desde la carpeta del proyecto en la terminal, levantar el servidor desarrollo con
+```
+npm run dev 
+```
+3. Abrir en el navegador la dirección que muestra la terminal
