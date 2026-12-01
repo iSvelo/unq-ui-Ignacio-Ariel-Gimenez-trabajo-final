@@ -1,10 +1,10 @@
-#Palabras Encadenadas
+# Palabras Encadenadas
 
 ## Cómo descargar e instalar el proyecto
 
 1. Clonar el Repositorio.
 
-2. entrar a la carpeta del proyecto.
+2. entrar a la carpeta del proyecto desde la terminal.
 
 3. intalar las dependencias con :
 ```
