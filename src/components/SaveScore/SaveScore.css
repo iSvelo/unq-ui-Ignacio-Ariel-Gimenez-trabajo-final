@@ -1,0 +1,25 @@
+.form-saveScore {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.form-saveScore--input {
+    width: 40%;
+    font-size: 1.2rem;
+    padding: 12px 16px;
+    background: transparent;
+    color: var(--text);
+    border: none;
+    border-bottom: 1px solid var(--text);
+    outline: none;
+}
+
+
+.button.form-saveScore--button:disabled {
+    background: transparent;
+    border-color: #4caf50;
+    color: #4caf50;
+    cursor: default;
+}

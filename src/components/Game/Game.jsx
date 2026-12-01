@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ERRORS, isAlreadyUsed, respectsChain  } from "../../utils/gameRules"
 import { validateWord } from "../../services/wordService";
 import "./Game.css"
-import Button from "../button/button";
+import Button from "../Button/Button";
 
 const Game = ({ chain, setChain, validating, setValidating }) => {
     const [input, setInput] = useState("");
