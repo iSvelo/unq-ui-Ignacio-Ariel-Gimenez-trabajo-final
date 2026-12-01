@@ -9,6 +9,11 @@ const GameOver = () => {
 
     if (!state) return <Navigate to="/" />;
 
+    const handleSaved = () => {
+        navigate("/gameWord-Over", { replace: true, state: { ...state, saved: true } });
+    };
+
+
     return(
         <div className="gameOver">
             <h1>FIN DEL JUEGO</h1>
@@ -29,9 +34,9 @@ const GameOver = () => {
                 ))}
             </ul>
             <div className="GameOver--actions">
-                <SaveScore score={state.score} words={state.chain.length} />
+                <SaveScore score={state.score} words={state.chain.length} alreadySaved={state.saved} onSaved={handleSaved} />
                 <Button type="button" className="GameOver--button" onClick={() => navigate("/")}>Jugar de nuevo</Button>
-                <Button type="button" className="GameOver--button" onClick={() => navigate("/leaderboard")}>Ver puntajes</Button>
+                <Button type="button" className="GameOver--button" onClick={() => navigate("/leaderboard", { state })}>Ver puntajes</Button>
             </div>
         </div>
     )

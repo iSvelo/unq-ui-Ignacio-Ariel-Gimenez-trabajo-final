@@ -3,9 +3,9 @@ import Button from "../Button/Button";
 import { saveScore } from "../../utils/leaderBoard"
 import "./saveScore.css"
 
-const SaveScore = ({score, words}) => {
+const SaveScore = ({score, words, alreadySaved = false, onSaved }) => {
     const [name, setName] = useState("");
-    const [saved, setSaved] = useState(false);
+    const [saved, setSaved] = useState(alreadySaved);
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -13,6 +13,7 @@ const SaveScore = ({score, words}) => {
 
         saveScore({ name: name.trim() || "Anónimo", score, words });
         setSaved(true);
+        onSaved();
     };
 
     return (
@@ -20,7 +21,7 @@ const SaveScore = ({score, words}) => {
             <input
                 className="form-saveScore--input"
                 type="text"
-                placeholder="Escribe tu Nickname"
+                placeholder="Nickname o Anónimo"
                 maxLength={15}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
