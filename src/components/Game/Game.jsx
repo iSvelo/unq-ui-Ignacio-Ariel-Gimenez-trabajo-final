@@ -36,6 +36,8 @@ const Game = ({ chain, setChain, validating, setValidating }) => {
             setChain((prev) => [...prev, word]);
             setInput("");
             setError(null);
+        } catch(e){
+            setError(e.message)
         } finally {
             setValidating(false);
         }

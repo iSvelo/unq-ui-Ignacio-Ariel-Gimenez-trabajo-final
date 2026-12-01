@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react"
-import Info from "../components/Info/Info"
+import { useState } from "react"
 import Game from "../components/Game/Game"
 import Score from "../components/Score/Score"
 import Timer from "../components/Timer/Timer"
@@ -29,9 +28,6 @@ const GameWord = () =>{
 
         </div>
     )
-    //            
-     //       
-    //                    <Info />
 }
 
 export default GameWord
