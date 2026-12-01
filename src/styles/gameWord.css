@@ -15,3 +15,11 @@
 .GameOver--button {
   margin-top: 32px;
 }
+
+@media (max-width: 531px) {
+  .GameWord--Header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+}
